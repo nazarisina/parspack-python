@@ -1,0 +1,39 @@
+{{ header }}
+"""The operation registry: every operation of the vendored catalog, by operation id."""
+
+from typing import Dict
+
+from .._operation import ArgGate, Mirror, Operation, Pagination, Param, ResponseShape
+
+__all__ = ["OPERATIONS", "SPEC_VERSION"]
+
+SPEC_VERSION: Dict[str, object] = {{ spec_version }}
+
+_P = Param
+_M = Mirror
+
+OPERATIONS: Dict[str, Operation] = {
+{% for op in ops %}
+    {{ op.id|tojson }}: Operation(
+        id={{ op.id|tojson }},
+        sdk_path={{ op.sdk_path|tojson }},
+        product={{ op.product|tojson }},
+        tag={{ op.tag|pyrepr }},
+        method={{ op.method|tojson }},
+        path={{ op.path|pyrepr }},
+        server={{ op.cat.server|pyrepr }},
+        summary={{ op.cat.summary|pyrepr }},
+        params=({% for p in op.params %}_P({{ p.name|pyrepr }}, {{ p.py_name|pyrepr }}, {{ p.wire|pyrepr }}, {{ p.location|pyrepr }}, {{ p.required }}), {% endfor %}),
+        mirrors=({% for m in op.cat.mirrors %}_M({{ m.body|pyrepr }}, {{ m.path|pyrepr }}, {{ m.get('type')|pyrepr }}), {% endfor %}),
+        read_only={{ op.cat.readOnly }},
+        destructive={{ op.cat.destructive }},
+        billable={{ op.cat.billable }},
+        arg_gate={% if op.cat.get('argGate') %}ArgGate({{ op.cat.argGate.arg|pyrepr }}, {{ op.cat.argGate.destructive|pytuple }}, {{ op.cat.argGate.billable|pytuple }}){% else %}None{% endif %},
+        deprecated={{ op.cat.deprecated }},
+        pagination={% if op.cat.get('pagination') %}Pagination({{ op.cat.pagination.page|pyrepr }}, {{ op.cat.pagination.get('perPage')|pyrepr }}){% else %}None{% endif %},
+        shape=ResponseShape({{ op.shape_kind|pyrepr }}, {{ op.shape_path|pytuple }}),
+        accepts_api_key={{ op.api_key|pyrepr }},
+        model={{ op.model_ref|pyrepr }},
+    ),
+{% endfor %}
+}

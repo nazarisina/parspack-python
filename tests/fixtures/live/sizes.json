@@ -1,0 +1,53 @@
+{
+ "source": "spec-example",
+ "operation": "server_list_all_vm_sizes",
+ "body": {
+  "sizes": [
+   {
+    "slug": "LinuxVPS1",
+    "memory": 256,
+    "vcpus": 1,
+    "disk": 25,
+    "price_monthly": 65000,
+    "price_hourly": 0,
+    "regions": [],
+    "description": "",
+    "id": 1,
+    "available": true
+   },
+   {
+    "slug": "LinuxVPS2",
+    "memory": 512,
+    "vcpus": 1,
+    "disk": 50,
+    "price_monthly": 110000,
+    "price_hourly": 0,
+    "regions": [],
+    "description": "",
+    "id": 2,
+    "available": true
+   },
+   {
+    "slug": "WinVPS-a1",
+    "memory": 384,
+    "vcpus": 1,
+    "disk": 25,
+    "price_monthly": 39000,
+    "price_hourly": 0,
+    "regions": [],
+    "description": "",
+    "id": 5,
+    "available": true
+   }
+  ],
+  "links": {
+   "pages": {
+    "next": "https://abrha.com/api/public/v1/sizes?page=2",
+    "last": "https://abrha.com/api/public/v1/sizes?page=5"
+   }
+  },
+  "meta": {
+   "total": 86
+  }
+ }
+}

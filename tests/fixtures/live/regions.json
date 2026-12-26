@@ -1,0 +1,38 @@
+{
+ "source": "spec-example",
+ "operation": "server_list_all_data_center_regions",
+ "body": {
+  "regions": [
+   {
+    "name": "Frankfurt",
+    "slug": "Frankfurt",
+    "features": [],
+    "available": true,
+    "sizes": []
+   },
+   {
+    "name": "Tehran",
+    "slug": "Tehran",
+    "features": [],
+    "available": true,
+    "sizes": []
+   },
+   {
+    "name": "London",
+    "slug": "london1",
+    "features": [],
+    "available": true,
+    "sizes": []
+   }
+  ],
+  "links": {
+   "pages": {
+    "next": "/v1/regions/?page=2",
+    "last": "/v1/regions/?page=10"
+   }
+  },
+  "meta": {
+   "total": 12
+  }
+ }
+}

@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+build/
+site/
+*.egg-info/
+.env
+
+# orchestration briefs
+BUILD_TASK.md
+DESIGN_TASK.md
+shared-context.md

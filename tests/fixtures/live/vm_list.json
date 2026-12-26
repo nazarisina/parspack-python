@@ -1,0 +1,170 @@
+{
+ "source": "spec-example",
+ "operation": "server_list_all_vms",
+ "body": {
+  "vms": [
+   {
+    "id": "63e1-971a-654f-6bac",
+    "name": "example.com",
+    "memory": 1024,
+    "vcpus": 1,
+    "disk": 25,
+    "locked": false,
+    "status": "active",
+    "kernel": null,
+    "created_at": "2020-07-21T18:37:44Z",
+    "features": [],
+    "backup_ids": [53893572],
+    "next_backup_window": {
+     "start": "2020-07-30T00:00:00Z",
+     "end": "2020-07-30T23:00:00Z"
+    },
+    "snapshot_ids": [67512819],
+    "image": {
+     "id": 63663980,
+     "name": "20.04 (LTS) x64",
+     "distribution": "Ubuntu",
+     "slug": "ubuntu-20-04-x64",
+     "public": true,
+     "regions": [],
+     "created_at": "2020-05-15T05:47:50Z",
+     "type": "snapshot",
+     "min_disk_size": 20,
+     "size_gigabytes": 2.36,
+     "description": "",
+     "tags": [],
+     "status": "available",
+     "error_message": ""
+    },
+    "volume_ids": [],
+    "size": {
+     "slug": "s-1vcpu-1gb",
+     "memory": 1024,
+     "vcpus": 1,
+     "disk": 25,
+     "price_monthly": 5,
+     "price_hourly": 0.0074399998411536,
+     "regions": [],
+     "available": true,
+     "description": "Basic"
+    },
+    "size_slug": "s-1vcpu-1gb",
+    "networks": {
+     "v4": [
+      {
+       "ip_address": "10.128.192.124",
+       "netmask": "255.255.0.0",
+       "gateway": "nil",
+       "type": "private"
+      },
+      {
+       "ip_address": "192.0.2.154",
+       "netmask": "255.255.255.0",
+       "gateway": "192.0.2.1",
+       "type": "public"
+      }
+     ],
+     "v6": [
+      {
+       "ip_address": "2001:db8::18a:a001",
+       "netmask": 64,
+       "gateway": "2001:db8::1",
+       "type": "public"
+      }
+     ]
+    },
+    "region": {
+     "name": "New York 3",
+     "slug": "nyc3",
+     "features": [],
+     "available": true,
+     "sizes": []
+    },
+    "tags": ["web", "env:prod"],
+    "vpc_uuid": "760e09ef-dc84-11e8-981e-3cfdfeaae000"
+   },
+   {
+    "id": 3164459,
+    "name": "assets.example.com",
+    "memory": 1024,
+    "vcpus": 1,
+    "disk": 25,
+    "locked": false,
+    "status": "active",
+    "kernel": null,
+    "created_at": "2020-07-21T18:42:27Z",
+    "features": ["private_networking"],
+    "backup_ids": [],
+    "next_backup_window": {
+     "start": "2020-07-30T00:00:00Z",
+     "end": "2020-07-30T23:00:00Z"
+    },
+    "snapshot_ids": [],
+    "image": {
+     "id": 63663980,
+     "name": "20.04 (LTS) x64",
+     "distribution": "Ubuntu",
+     "slug": "ubuntu-20-04-x64",
+     "public": true,
+     "regions": [],
+     "created_at": "2020-05-15T05:47:50Z",
+     "type": "snapshot",
+     "min_disk_size": 20,
+     "size_gigabytes": 2.36,
+     "description": "",
+     "tags": [],
+     "status": "available",
+     "error_message": ""
+    },
+    "volume_ids": ["506f78a4-e098-11e5-ad9f-000f53306ae1"],
+    "size": {
+     "slug": "s-1vcpu-1gb",
+     "memory": 1024,
+     "vcpus": 1,
+     "disk": 25,
+     "price_monthly": 5,
+     "price_hourly": 0.0074399998411536,
+     "regions": [],
+     "available": true,
+     "description": "Basic"
+    },
+    "size_slug": "s-1vcpu-1gb",
+    "networks": {
+     "v4": [
+      {
+       "ip_address": "10.128.192.138",
+       "netmask": "255.255.0.0",
+       "gateway": "nil",
+       "type": "private"
+      },
+      {
+       "ip_address": "198.51.100.4",
+       "netmask": "255.255.255.0",
+       "gateway": "198.51.100.1",
+       "type": "public"
+      }
+     ],
+     "v6": []
+    },
+    "region": {
+     "name": "New York 3",
+     "slug": "nyc3",
+     "features": [],
+     "available": true,
+     "sizes": []
+    },
+    "tags": ["storage", "env:prod"],
+    "vpc_uuid": "760e09ef-dc84-11e8-981e-3cfdfeaae000"
+   }
+  ],
+  "links": {
+   "pages": {
+    "next": "https://abrha.com/api/public/v1/vms?page=2",
+    "last": "https://abrha.com/api/public/v1/vms?page=5"
+   }
+  },
+  "meta": {
+   "total": 86
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{{ header }}
+"""Operation id <-> SDK path, in both directions (from codegen/config/names.lock.json)."""
+
+from typing import Dict
+
+__all__ = ["SDK_PATHS"]
+
+SDK_PATHS: Dict[str, str] = {
+{% for op in ops %}
+    {{ op.id|tojson }}: {{ op.sdk_path|tojson }},
+    {{ op.sdk_path|tojson }}: {{ op.id|tojson }},
+{% endfor %}
+}

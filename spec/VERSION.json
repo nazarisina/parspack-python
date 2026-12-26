@@ -1,0 +1,10 @@
+{
+  "source_repo": "nazarisina/parspack-mcp",
+  "commit": "b9e13697c662d558754c036e1dab9c5fe856b9f2",
+  "dirty": null,
+  "copied_at": "2026-12-26",
+  "spec_sha256": "79c4314b018ac9b6c800c80502601ee990fa1c490e69ca34dc72e92772c88dc9",
+  "catalog_sha256": "c00830e531270b13b9395dfc00a437313a2022f5f6ad16f9e4d6976b51c54ce8",
+  "operation_count": 490,
+  "spec_title": "Parspack API Reference"
+}

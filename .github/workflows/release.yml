@@ -1,0 +1,86 @@
+name: Release
+
+# Owner setup, once: on PyPI add a pending (trusted) publisher for project "parspack",
+# owner "nazarisina", repository "parspack-python", workflow "release.yml", environment "pypi";
+# then create the "pypi" environment in the repository settings. No API token is stored.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Tag, __version__ and CHANGELOG agree
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os, re, pathlib
+          tag = os.environ["TAG"]
+          assert re.fullmatch(r"v\d+\.\d+\.\d+([abrc]+\d+)?", tag), f"tag {tag!r} is not vX.Y.Z"
+          version = tag[1:]
+          text = pathlib.Path("src/parspack/_version.py").read_text()
+          found = re.search(r'__version__\s*=\s*"([^"]+)"', text).group(1)
+          assert found == version, f"__version__ is {found}, tag is {tag}"
+          changelog = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          assert re.search(rf"^## \[{re.escape(version)}\]", changelog, re.M), (
+              f"CHANGELOG.md has no '## [{version}]' heading"
+          )
+          print("release", version, "ok")
+          PY
+
+  ci:
+    needs: check-version
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          python-version: "3.13"
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/parspack/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist/
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  attach:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: dist
+          path: dist/
+      - name: Attach the sdist and wheel to the release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: dist/*

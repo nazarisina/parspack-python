@@ -1,0 +1,2 @@
+/* Code stays left-to-right on Persian (RTL) pages. */
+[dir=rtl] pre, [dir=rtl] code { direction: ltr; text-align: left; }

@@ -1,0 +1,25 @@
+name: Live (read-only)
+
+# Manual only. Runs the opt-in live suite against the real API with a read-only client.
+# Needs the repository secret PARSPACK_LIVE_TOKEN; the suite asserts every request is a GET.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    environment: live
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          python-version: "3.13"
+      - run: uv sync --frozen --group dev --no-group docs
+      - name: Live read-only suite
+        env:
+          PARSPACK_LIVE_TOKEN: ${{ secrets.PARSPACK_LIVE_TOKEN }}
+        run: uv run pytest -m live tests/live -v -p no:cacheprovider

@@ -1,0 +1,106 @@
+{
+ "source": "spec-example",
+ "operation": "cdn_index_dns_record",
+ "body": {
+  "success": true,
+  "message": "Operation finished successfully.",
+  "data": [
+   {
+    "zone": "example.local",
+    "ttl": 3600,
+    "type": "A",
+    "host": "@",
+    "proxy": "cdn-smart-caching",
+    "records": [
+     {
+      "content": "192.0.2.4",
+      "disabled": false,
+      "port": null,
+      "weight": null,
+      "priority": null,
+      "flags": null,
+      "tag": null,
+      "serial": null,
+      "refresh": null,
+      "minimum": null
+     }
+    ]
+   },
+   {
+    "zone": "example.local",
+    "ttl": 3600,
+    "type": "CAA",
+    "host": "caasub",
+    "proxy": null,
+    "records": [
+     {
+      "content": "\"letsencrypt.org\"",
+      "disabled": false,
+      "port": null,
+      "weight": null,
+      "priority": null,
+      "flags": 0,
+      "tag": "issue",
+      "serial": null,
+      "refresh": null,
+      "minimum": null
+     }
+    ]
+   },
+   {
+    "zone": "example.local",
+    "ttl": 3600,
+    "type": "MX",
+    "host": "@",
+    "proxy": null,
+    "records": [
+     {
+      "content": "mail.example.local.",
+      "disabled": false,
+      "port": null,
+      "weight": null,
+      "priority": 10,
+      "flags": null,
+      "tag": null,
+      "serial": null,
+      "refresh": null,
+      "minimum": null
+     }
+    ]
+   },
+   {
+    "zone": "example.local",
+    "ttl": 3600,
+    "type": "NS",
+    "host": "@",
+    "proxy": null,
+    "records": [
+     {
+      "content": "ns1.example.org.",
+      "disabled": false,
+      "port": null,
+      "weight": null,
+      "priority": null,
+      "flags": null,
+      "tag": null,
+      "serial": null,
+      "refresh": null,
+      "minimum": null
+     },
+     {
+      "content": "ns2.example.org.",
+      "disabled": false,
+      "port": null,
+      "weight": null,
+      "priority": null,
+      "flags": null,
+      "tag": null,
+      "serial": null,
+      "refresh": null,
+      "minimum": null
+     }
+    ]
+   }
+  ]
+ }
+}

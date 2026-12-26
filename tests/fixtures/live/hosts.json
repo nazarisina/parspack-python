@@ -1,0 +1,36 @@
+{
+ "source": "spec-example",
+ "operation": "hosting_retrieve_client_hosts",
+ "body": {
+  "data": [
+   {
+    "id": 209989,
+    "domain": "example.biz",
+    "username": "example",
+    "type": "laravel_cm",
+    "location": "iran",
+    "status": "active",
+    "disk_limit": 3650,
+    "bandwidth_limit": 3900,
+    "cpu_limit": 18,
+    "ram_limit": 128,
+    "ep_limit": "14",
+    "mysql_cpu_core": 4,
+    "billing_cycle": "monthly",
+    "nextduedate": "2024-08-30",
+    "regdate": "2024-07-30",
+    "amount": "21750",
+    "plan": "plan_title.Ms.",
+    "plan_id": 219,
+    "addon_domain_limit": 2,
+    "service_id": 6,
+    "retailer": null
+   }
+  ],
+  "meta": {
+   "free_host_count": 6
+  },
+  "status": "success",
+  "message": "Hosts fetched successfully"
+ }
+}

@@ -1,0 +1,26 @@
+{{ header }}
+"""Product accessors of the client (``client.server``, ``client.cdn``, ...), imported lazily."""
+
+from functools import cached_property
+from typing import TYPE_CHECKING, cast
+
+if TYPE_CHECKING:
+    from .client import AsyncParspack
+{% for p in products %}
+    from .resources.{{ p.module }} import {{ p.cls }}
+{% endfor %}
+
+__all__ = ["AsyncProductsMixin"]
+
+
+class AsyncProductsMixin:
+    """Lazily created product accessors."""
+{% for p in products %}
+
+    @cached_property
+    def {{ p.attr }}(self) -> "{{ p.cls }}":
+        """{{ p.doc }}"""
+        from .resources.{{ p.module }} import {{ p.cls }}
+
+        return {{ p.cls }}(cast("AsyncParspack", self))
+{% endfor %}

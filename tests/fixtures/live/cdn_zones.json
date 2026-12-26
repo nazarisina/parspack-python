@@ -1,0 +1,34 @@
+{
+ "source": "spec-example",
+ "operation": "cdn_get_service_list",
+ "body": {
+  "success": true,
+  "message": "Operation finished successfully.",
+  "data": [
+   {
+    "id": "Q5rGXaKV",
+    "uuid": "123e4567-e89b-12d3-a456-426614174000",
+    "target_domain": "example.com",
+    "status": "active",
+    "plan": "free",
+    "expire_at": "2024-01-13"
+   },
+   {
+    "id": "Q5rGXaKV",
+    "uuid": "123e4567-e89b-12d3-a456-426614174001",
+    "target_domain": "example.org",
+    "status": "setup_required",
+    "plan": "free",
+    "expire_at": "2024-01-13"
+   },
+   {
+    "id": "Q5rGXaKV",
+    "uuid": "123e4567-e89b-12d3-a456-426614174002",
+    "target_domain": "example.net",
+    "status": "payment_pending",
+    "plan": "standard",
+    "expire_at": "2024-01-13"
+   }
+  ]
+ }
+}

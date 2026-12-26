@@ -1,0 +1,34 @@
+{
+ "source": "spec-example",
+ "operation": "paas_list_applications",
+ "body": {
+  "success": true,
+  "data": [
+   {
+    "kind": "DeploymentConfig",
+    "metadata": {
+     "name": "bdd-n8n-1a2b",
+     "applicationName": "bdd-n8n-1a2b",
+     "namespace": "test-paas",
+     "templateName": "n8n",
+     "templateSlug": "n8n",
+     "category": "platforms"
+    },
+    "status": {
+     "phase": "Running",
+     "ready": true,
+     "isSuspend": false,
+     "replicas": 1
+    },
+    "relations": {
+     "domains": [
+      {
+       "domain": "bdd-n8n-1a2b-test-paas.apps.example.com",
+       "is_default_domain": true
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

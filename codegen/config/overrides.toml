@@ -1,0 +1,40 @@
+# Corrections to the vendored spec (DESIGN.md section 4.5).
+# Every key must match an existing operation id or model field; stale keys fail the generator.
+
+[responses]
+# No 2xx response in the spec; it returns the same {action:{…}} as the VM action lookup.
+server_retrieve_a_reserved_ip_action = { like = "server_retrieve_a_vm_action" }
+# text/plain examples that are JSON: chost envelope, payload under data, no schema
+# (the 6 domain order/invoice operations and the 9 hosting order/quote operations;
+# `python -m codegen --list-unknown` lists operations without a shape).
+domain_renew_domain_invoice = { kind = "object", path = "data" }
+domain_register_domain = { kind = "object", path = "data" }
+domain_renew_domain = { kind = "object", path = "data" }
+domain_transfer_domain = { kind = "object", path = "data" }
+domain_ir_transfer_domain = { kind = "object", path = "data" }
+domain_bulk_register_domain = { kind = "object", path = "data" }
+hosting_create_host_order = { kind = "object", path = "data" }
+hosting_modify_host_cost = { kind = "object", path = "data" }
+hosting_daily_backup_order_cost = { kind = "object", path = "data" }
+hosting_daily_backup_order = { kind = "object", path = "data" }
+hosting_wordpress_support_order = { kind = "object", path = "data" }
+hosting_create_smtp_ip_order = { kind = "object", path = "data" }
+hosting_create_retailer_order = { kind = "object", path = "data" }
+hosting_modify_retailer_cost = { kind = "object", path = "data" }
+hosting_create_retailer_host_order = { kind = "object", path = "data" }
+
+[fields]
+# Response fields whose example-derived type is known to be wrong. Key: "<product>.<Model>.<field>".
+"server.Vm.id" = "Union[str, int]"
+"server.Vm.status" = "str"
+"cdn.Zone.id" = "Union[str, int]"
+"hosting.Host.id" = "Union[str, int]"
+"server.Size.price_monthly" = "float"
+
+[shared]
+# Fields that use a hand-written type from parspack.types.shared, by product and field name.
+"cdn.rule_items" = "List[List[RuleItem]]"
+
+[params]
+# Request-side corrections. Key: "<operation id>.<argument>" = "<type expression>".
+# (none needed for v0.1: the catalog already corrects rule_items)

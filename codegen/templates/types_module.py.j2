@@ -1,0 +1,51 @@
+{{ header }}
+"""Response models and request parameter types of ``client.{{ attr_path }}``."""
+
+from typing import Any, Dict, List, Optional, Sequence, Union
+
+from pydantic import Field
+from typing_extensions import Literal, Required, TypedDict
+
+from ..._models import ParspackModel
+from ..shared import RuleItem
+{% for module, names in imports %}
+from .{{ module }} import {{ names|join(", ") }}
+{% endfor %}
+
+__all__ = {{ exports|pylist }}
+{% for td in typed_dicts %}
+
+
+{% if td.functional %}
+{{ td.name }} = TypedDict(
+    {{ td.name|tojson }},
+    {
+{% for f in td.fields %}
+        {{ f.key|pyrepr }}: {{ f.annotation }},
+{% endfor %}
+    },
+    total=False,
+)
+"""{{ td.doc }}"""
+{% else %}
+class {{ td.name }}(TypedDict, total=False):
+    """{{ td.doc }}"""
+{% for f in td.fields %}
+
+    {{ f.key }}: {{ f.annotation }}
+{% if f.doc %}
+    """{{ f.doc }}"""
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% for m in models %}
+
+
+class {{ m.name }}(ParspackModel):
+    """{{ m.doc }}"""
+{% for f in m.fields %}
+
+    {{ f.name }}: {{ f.annotation }} = {{ f.default }}
+{% endfor %}
+{% endfor %}

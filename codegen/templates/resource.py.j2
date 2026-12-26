@@ -1,0 +1,62 @@
+{{ header }}
+"""``client.{{ attr_path }}``: {{ title }}."""
+
+import warnings
+from functools import cached_property
+from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Sequence, Union
+
+from typing_extensions import Literal
+
+from {{ up }}._models import Ack
+from {{ up }}._pagination import Page
+from {{ up }}._types import RequestOptions
+from {{ up_async }}._resource import AsyncAPIResource
+from {{ up_async }}.paginator import AsyncPaginator
+{% for module, names in imports %}
+from {{ up }}.types.{{ module }} import {{ names|join(", ") }}
+{% endfor %}
+{% if properties %}
+
+if TYPE_CHECKING:
+{% for prop in properties %}
+    from .{{ prop.module }} import {{ prop.cls }}
+{% endfor %}
+{% endif %}
+
+__all__ = ["{{ class_name }}"]
+
+
+class {{ class_name }}({{ base }}):
+    """{{ title }}."""
+{% for prop in properties %}
+
+    @cached_property
+    def {{ prop.name }}(self) -> "{{ prop.cls }}":
+        """{{ prop.doc }}"""
+        from .{{ prop.module }} import {{ prop.cls }}
+
+        return {{ prop.cls }}(self._client)
+{% endfor %}
+{% for m in methods %}
+
+    {{ "async " if m.is_async }}def {{ m.name }}(
+        self,{{ m.signature }}
+    ) -> {{ m.returns }}:
+        """{{ m.doc }}"""
+        return {{ "await " if m.is_async }}self._client.{{ m.call }}(
+            {{ m.op_id|tojson }},
+            {{ m.args }},
+            {{ m.extra }}options=request_options,
+        )
+{% endfor %}
+{% for a in aliases %}
+
+    def {{ a.old }}(self, *args: Any, **kwargs: Any) -> Any:
+        """Deprecated alias of :meth:`{{ a.new }}` (renamed; operation ``{{ a.id }}``)."""
+        warnings.warn(
+            "{{ a.old }}() is deprecated; use {{ a.new }}()",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self.{{ a.new }}(*args, **kwargs)
+{% endfor %}
