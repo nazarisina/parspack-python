@@ -141,9 +141,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         "operation_count": len(catalog["operations"]),
         "spec_title": catalog.get("specTitle"),
     }
-    (SPEC_DIR / "VERSION.json").write_text(
-        json.dumps(version, indent=2) + "\n", encoding="utf-8", newline="\n"
-    )
+    # open(), not Path.write_text(newline=...): that keyword needs Python 3.10.
+    with open(SPEC_DIR / "VERSION.json", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(version, indent=2) + "\n")
 
     if not args.no_codegen:
         subprocess.run([sys.executable, "-m", "codegen"], cwd=ROOT, check=True)

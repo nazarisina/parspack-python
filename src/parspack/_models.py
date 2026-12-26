@@ -65,7 +65,7 @@ def _adapter(annotation: Any) -> TypeAdapter[Any]:
 
 def _strip_optional(annotation: Any) -> Any:
     origin = typing.get_origin(annotation)
-    if origin is Union or (hasattr(types, "UnionType") and origin is types.UnionType):
+    if _is_union(origin):
         args = [a for a in typing.get_args(annotation) if a is not type(None)]
         if len(args) == 1:
             return args[0]
@@ -88,11 +88,44 @@ def _list_item_model(annotation: Any) -> Optional[Type[BaseModel]]:
     return None
 
 
+def _is_union(origin: Any) -> bool:
+    return origin is Union or (hasattr(types, "UnionType") and origin is types.UnionType)
+
+
+def _type_name(tp: Any) -> str:
+    """A spelling of ``tp`` that is the same on every Python version.
+
+    ``repr`` is not: ``Union[str, int]`` prints as ``str | int`` from 3.14 on, and ``X | Y``
+    never printed as ``Union``. Unions are always written ``Union[...]`` here.
+    """
+    if tp is None or tp is type(None):
+        return "None"
+    if tp is Ellipsis:
+        return "..."
+    if isinstance(tp, list):  # the parameter list of a Callable
+        return "[" + ", ".join(_type_name(a) for a in tp) + "]"
+    origin = typing.get_origin(tp)
+    args = typing.get_args(tp)
+    if _is_union(origin):
+        return "Union[" + ", ".join(_type_name(a) for a in args) + "]"
+    if origin is None or not args:
+        if isinstance(tp, type):
+            return tp.__name__
+        return str(tp).replace("typing_extensions.", "").replace("typing.", "")
+    if origin is typing.Literal:
+        return "Literal[" + ", ".join(repr(a) for a in args) + "]"
+    if hasattr(tp, "__metadata__"):  # Annotated[X, ...] is described as X
+        return _type_name(args[0])
+    head = getattr(tp, "_name", None)  # "List" for typing.List[int]; absent on list[int]
+    if not isinstance(head, str):
+        head = getattr(origin, "__name__", None)
+    if not isinstance(head, str):
+        head = str(origin).replace("typing_extensions.", "").replace("typing.", "")
+    return head + "[" + ", ".join(_type_name(a) for a in args) + "]"
+
+
 def _describe(annotation: Any) -> str:
-    inner = _strip_optional(annotation)
-    if isinstance(inner, type):
-        return inner.__name__
-    return str(inner).replace("typing.", "")
+    return _type_name(_strip_optional(annotation))
 
 
 def _warn_once(model: str, field: str, where: str, expected: str) -> None:

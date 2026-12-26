@@ -39,6 +39,15 @@ MANAGED_DIRS = [
 MANAGED_SUFFIXES = (".py", ".json", ".md")
 
 
+def write_lf(path: Path, text: str) -> None:
+    """Write ``text`` with LF line endings on every platform.
+
+    ``Path.write_text(newline=...)`` needs Python 3.10; the generator also runs on 3.9.
+    """
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def format_python(files: Dict[str, str]) -> Dict[str, str]:
     """Run ``ruff check --fix`` and ``ruff format`` on the generated Python files."""
     py = {k: v for k, v in files.items() if k.endswith(".py")}
@@ -48,7 +57,7 @@ def format_python(files: Dict[str, str]) -> Dict[str, str]:
         for rel, text in py.items():
             target = root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8", newline="\n")
+            write_lf(target, text)
         ruff = [sys.executable, "-m", "ruff"]
         subprocess.run(
             [
@@ -179,7 +188,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         current = path.read_text(encoding="utf-8") if path.is_file() else None
         if current != text:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8", newline="\n")
+            write_lf(path, text)
             written += 1
     for rel in stale:
         (ROOT / rel).unlink()

@@ -40,7 +40,8 @@ def backoff_delay(
     attempt: int, base: float, max_delay: float, rng: Callable[[], float] = random.random
 ) -> float:
     """A random delay in ``[c/2, c]`` with ``c = min(max_delay, base * 2**attempt)``."""
-    ceiling = min(max_delay, base * (2**attempt))
+    # 2.0, not 2: int ** int is typed Any (a negative exponent yields a float).
+    ceiling = min(max_delay, base * (2.0**attempt))
     return ceiling / 2 + rng() * (ceiling / 2)
 
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import sys
-from typing import Any, Callable, Dict, List, Optional, Union
+from typing import Annotated, Any, Callable, Dict, List, Literal, Optional, Tuple, Union
 
 import httpx
 import pytest
@@ -257,7 +257,15 @@ def test_annotation_helpers() -> None:
     assert _list_item_model(Optional[int]) is None
     assert _describe(Optional[int]) == "int"
     assert _describe(Union[str, int]) == "Union[str, int]"
+    assert _describe(Optional[Union[str, int]]) == "Union[str, int, None]"
     assert _describe(List[int]) == "List[int]"
+    assert _describe(List[Union[str, int]]) == "List[Union[str, int]]"
+    assert _describe(Dict[str, Optional[int]]) == "Dict[str, Union[int, None]]"
+    assert _describe(Literal["a", 1]) == "Literal['a', 1]"
+    assert _describe(Annotated[int, "meta"]) == "int"
+    assert _describe(Tuple[int, ...]) == "Tuple[int, ...]"
+    assert _describe(Callable[[int], str]) == "Callable[[int], str]"
+    assert _describe(List) == "List"
     assert _describe(Any) == "Any"
 
 
@@ -266,6 +274,9 @@ def test_pep604_optional() -> None:
     annotation = eval("int | None")  # noqa: S307
     assert _strip_optional(annotation) is int
     assert _model_class(eval("Inner | None", {"Inner": Inner})) is Inner  # noqa: S307
+    # The same spelling as typing.Union, whichever way the union was written.
+    assert _describe(eval("str | int")) == "Union[str, int]"  # noqa: S307
+    assert _describe(eval("list[str | int] | None")) == "list[Union[str, int]]"  # noqa: S307
 
 
 # --------------------------------------------------------------------------- through the clients
